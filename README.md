@@ -82,6 +82,7 @@ Dự án xây dựng một màn hình hiển thị thông tin nhỏ gọn trên 
     </td>
   </tr>
 </table>
+anh esp 32 <img width="461" height="433" alt="image" src="https://github.com/user-attachments/assets/64532f39-65d2-48f3-935b-5e3ef35e1906" />
 
 ---
 
