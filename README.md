@@ -82,6 +82,8 @@ Dự án xây dựng một màn hình hiển thị thông tin nhỏ gọn trên 
       <![Uploading image.png…]()
 ]()
 ">
+      ![Uploading image.png…]()
+
       <br>
       <sub><b>Mạch lỗ PCB &amp; Vật tư hàn</b></sub>
     </td>
