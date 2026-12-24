@@ -79,7 +79,8 @@ Dự án xây dựng một màn hình hiển thị thông tin nhỏ gọn trên 
       <sub><b>LCD TFT IPS 1.54" ST7789</b></sub>
     </td>
     <td align="center" width="33%">
-      <img src="images/lk-phu-kien.jpg" width="240" alt="![Uploading image.png…]()
+      <![Uploading image.png…]()
+]()
 ">
       <br>
       <sub><b>Mạch lỗ PCB &amp; Vật tư hàn</b></sub>
