@@ -57,11 +57,9 @@ Dự án xây dựng một màn hình hiển thị thông tin nhỏ gọn trên 
 
 | STT | Linh kiện | Thông số kỹ thuật chính | Số lượng |
 | :---: | :--- | :--- | :---: |
-| 1 | Board **ESP32 DevKit (38 chân)**<img width="452" height="250" alt="image" src="https://github.com/user-attachments/assets/4153a028-fd38-492d-893b-0dc89847c430" />
- | WiFi 2.4 GHz, Bluetooth, logic 3.3V, hỗ trợ VSPI phần cứng | 1 |
-| 2 | Module **LCD TFT IPS 1.54" ST7789** | 240 × 240 pixel, màu RGB565 (16-bit), giao tiếp SPI 8 chân (`GND`, `VCC`, `SCL`, `SDA`, `RST`, `DC`, `CS`, `BL`) | 1 |
-| 3 | Dây cắm test (Jumper wires) | Dây cái – cái hoặc đực – cái (nếu dùng breadboard) | 8 sợi |
-| 4 | Breadboard + cáp USB | Cấp nguồn 5V và nạp firmware cho ESP32 | 1 bộ |
+| 1 | Board **ESP32 DevKit (38 chân)| WiFi 2.4 GHz, Bluetooth, logic 3.3V, hỗ trợ VSPI phần cứng | 1 |
+| 2 | Module **LCD TFT IPS 1.54" ST7789**<img width="452" height="250" alt="image" src="https://github.com/user-attachments/assets/425ad307-fa3c-4c37-b6f1-b068c7578642" />
+ | 240 × 240 pixel, màu RGB565 (16-bit), giao tiếp SPI 8 chân (`GND`, `VCC`, `SCL`, `SDA`, `RST`, `DC`, `CS`, `BL`) | 1 |
 
 ### Hình ảnh linh kiện
 
