@@ -91,6 +91,8 @@ Dự án xây dựng một màn hình hiển thị thông tin nhỏ gọn trên 
 </table>
 
 ---
+![Uploading image.png…]()
+
 
 ## 4. Lý thuyết mạch và nguyên lý hoạt động
 
