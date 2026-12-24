@@ -36,7 +36,7 @@
 
 ## 1. Giới thiệu tổng quan
 
-Dự án xây dựng một màn hình hiển thị thông tin nhỏ gọn trên bàn làm việc dựa trên **ESP32 (bản 38 chân)** kết hợp với module **LCD TFT IPS 1.54 inch ST7789**. ESP32 đóng vai trò đồng thời là vi điều khiển đồ họa qua chuẩn **SPI** và là một **HTTP Web Server** nội bộ, cho phép điện thoại hoặc máy tính cùng mạng WiFi điều khiển chế độ hiển thị, gửi nội dung chữ và điều chỉnh độ sáng màn hình trực tiếp trên trình duyệt.
+Dự án xây dựng một màn hình hiển thị thông tin nhỏ gọn trên bàn làm việc dựa trên **ESP32 (bản 38 chân)** kết hợp với module **LCD TFT IPS 1.54 inch ST7789**, được lắp ráp và hàn cố định trên **mạch lỗ PCB (perfboard)**. ESP32 đóng vai trò đồng thời là vi điều khiển đồ họa qua chuẩn **SPI** và là một **HTTP Web Server** nội bộ, cho phép điện thoại hoặc máy tính cùng mạng WiFi điều khiển chế độ hiển thị, gửi nội dung chữ và điều chỉnh độ sáng màn hình trực tiếp trên trình duyệt.
 
 ---
 
@@ -53,12 +53,15 @@ Dự án xây dựng một màn hình hiển thị thông tin nhỏ gọn trên 
 
 ## 3. Linh kiện phần cứng
 
-| STT | Linh kiện | Thông số kỹ thuật chính | Số lượng |
+| STT | Linh kiện / Vật tư | Thông số kỹ thuật / Vai trò | Số lượng |
 | :---: | :--- | :--- | :---: |
 | 1 | Board **ESP32 DevKit (38 chân)** | WiFi 2.4 GHz, Bluetooth, logic 3.3V, hỗ trợ VSPI phần cứng | 1 |
 | 2 | Module **LCD TFT IPS 1.54" ST7789** | 240 × 240 pixel, màu RGB565 (16-bit), giao tiếp SPI 8 chân (`GND`, `VCC`, `SCL`, `SDA`, `RST`, `DC`, `CS`, `BL`) | 1 |
-| 3 | Dây cắm test (Jumper wires) | Dây cái – cái hoặc đực – cái (nếu dùng breadboard) | 8 sợi |
-| 4 | Breadboard + cáp USB | Cấp nguồn 5V và nạp firmware cho ESP32 | 1 bộ |
+| 3 | **Mạch lỗ PCB (Perfboard / phíp đồng đục lỗ)** | Tấm mạch đục lỗ khoảng cách chân `2.54 mm` để lắp và hàn cố định linh kiện | 1 tấm |
+| 4 | **Dây câu mạch** (dây đồng đơn / dây bẹ) | Đi dây mặt sau mạch lỗ cho 8 đường nguồn và tín hiệu SPI | 8 đoạn |
+| 5 | **Vật tư hàn** (thiếc hàn, nhựa thông, mỏ hàn) | Hàn cố định các chân linh kiện và đường nối trên mạch lỗ | 1 bộ |
+| 6 | **Thanh rào cái (Female Header)** *(khuyến nghị)* | Hàn lên mạch lỗ để cắm/tháo ESP32 và màn hình dễ dàng khi cần sửa chữa hoặc nạp lại | 1 bộ |
+| 7 | **Cáp USB** | Cấp nguồn 5V và nạp firmware cho ESP32 | 1 sợi |
 
 ### Hình ảnh linh kiện
 
@@ -66,7 +69,7 @@ Dự án xây dựng một màn hình hiển thị thông tin nhỏ gọn trên 
 <table align="center">
   <tr>
     <td align="center" width="33%">
-      <img src="images/lk-esp32-38pin.jpg" width="240" alt="Board ESP32 38 chân">
+      <img src="https://github.com/user-attachments/assets/64532f39-65d2-48f3-935b-5e3ef35e1906" width="240" alt="Board ESP32 38 chân">
       <br>
       <sub><b>ESP32 DevKit (38 chân)</b></sub>
     </td>
@@ -76,13 +79,12 @@ Dự án xây dựng một màn hình hiển thị thông tin nhỏ gọn trên 
       <sub><b>LCD TFT IPS 1.54" ST7789</b></sub>
     </td>
     <td align="center" width="33%">
-      <img src="images/lk-phu-kien.jpg" width="240" alt="Dây cắm và breadboard">
+      <img src="images/lk-phu-kien.jpg" width="240" alt="Mạch lỗ PCB và vật tư hàn">
       <br>
-      <sub><b>Dây nối &amp; Breadboard</b></sub>
+      <sub><b>Mạch lỗ PCB &amp; Vật tư hàn</b></sub>
     </td>
   </tr>
 </table>
-anh esp 32 <img width="461" height="433" alt="image" src="https://github.com/user-attachments/assets/64532f39-65d2-48f3-935b-5e3ef35e1906" />
 
 ---
 
@@ -159,13 +161,15 @@ Sử dụng bus **VSPI phần cứng mặc định** trên board ESP32 38 chân 
 | **CS** | **GPIO 15** | `VSPI_CS0` (Chọn chip) | Có thể đổi sang GPIO 5 |
 | **BL** | **GPIO 21** | Điều khiển đèn nền (PWM) | Hoặc nối thẳng `3V3` nếu muốn sáng tối đa |
 
+> **Lưu ý trước khi cấp nguồn:** Sau khi hàn xong trên mạch lỗ PCB, nên dùng đồng hồ vạn năng đo thông mạch để đảm bảo **`3V3` không bị chập với `GND`** và 8 đường nối đều ăn thiếc chắc chắn.
+
 ### Hình ảnh đấu nối thực tế
 
-<!-- ==================== CHÈN ẢNH MẠCH ĐÃ ĐẤU DÂY ==================== -->
+<!-- ==================== CHÈN ẢNH MẠCH ĐÃ HÀN ==================== -->
 <div align="center">
-  <img src="images/mach-dau-noi-thuc-te.jpg" width="520" alt="Mạch ESP32 nối với màn hình ST7789 thực tế">
+  <img src="images/mach-dau-noi-thuc-te.jpg" width="520" alt="Mạch ESP32 hàn với màn hình ST7789 trên mạch lỗ PCB">
   <br>
-  <sub><i>Hình 2: Mạch thực tế sau khi đấu nối 8 dây giữa ESP32 (38 chân) và LCD ST7789</i></sub>
+  <sub><i>Hình 2: Mạch thực tế sau khi hàn 8 đường nối giữa ESP32 (38 chân) và LCD ST7789 trên phíp đồng đục lỗ</i></sub>
 </div>
 
 ---
@@ -178,10 +182,8 @@ ESP32-ST7789-WiFi-Dashboard/
 │   └── main.ino                  # Mã nguồn chính (Web Server + NTP + ST7789)
 ├── images/
 │   ├── banner-demo.jpg           # Ảnh bìa tổng thể
-│   ├── lk-esp32-38pin.jpg        # Ảnh linh kiện ESP32 38 chân
-│   ├── lk-st7789.jpg             # Ảnh linh kiện LCD ST7789 1.54"
-│   ├── lk-phu-kien.jpg           # Ảnh dây nối / breadboard
-│   ├── mach-dau-noi-thuc-te.jpg  # Ảnh mạch sau khi lắp dây
+│   ├── lk-phu-kien.jpg           # Ảnh mạch lỗ PCB / dây câu / vật tư hàn
+│   ├── mach-dau-noi-thuc-te.jpg  # Ảnh mạch thực tế sau khi hàn
 │   ├── kq-dong-ho.jpg            # Ảnh kết quả chế độ Đồng hồ NTP
 │   ├── kq-thong-bao.jpg          # Ảnh kết quả chế độ gửi chữ tùy chỉnh
 │   ├── kq-he-thong.jpg           # Ảnh kết quả chế độ System Status
@@ -222,4 +224,54 @@ const char* password = "YOUR_WIFI_PASSWORD";
 <table align="center">
   <tr>
     <td align="center" width="50%">
-      <img src="images/kq-dong-ho.jpg" width="320" alt="Kết quả chế độ Đồng hồ NTP
+      <img src="images/kq-dong-ho.jpg" width="320" alt="Kết quả chế độ Đồng hồ NTP">
+      <br>
+      <sub><b>1. Chế độ Đồng hồ số (NTP)</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="images/kq-thong-bao.jpg" width="320" alt="Kết quả hiển thị chữ từ Web">
+      <br>
+      <sub><b>2. Hiển thị thông báo tùy chỉnh từ Web</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="images/kq-he-thong.jpg" width="320" alt="Kết quả chế độ System Status">
+      <br>
+      <sub><b>3. Thông tin hệ thống (IP, RSSI, RAM, Uptime)</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="images/kq-web-ui.jpg" width="320" alt="Giao diện Web trên điện thoại hoặc máy tính">
+      <br>
+      <sub><b>4. Giao diện Web điều khiển trên điện thoại / PC</b></sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 9. Xử lý sự cố thường gặp
+
+| Hiện tượng | Nguyên nhân khả năng cao | Cách khắc phục |
+| :--- | :--- | :--- |
+| Màn hình chỉ sáng nền trắng/xám | Mối hàn lạnh, hở mạch chân `RST`/`CS`, hàn nhầm `SCL` ↔ `SDA`, hoặc sai chân khai báo trong code | Dùng đồng hồ vạn năng đo thông mạch từng đường `GPIO 18` (`SCL`), `GPIO 23` (`SDA`), `GPIO 4` (`RST`), `GPIO 15` (`CS`) và hàn lại các mối mờ, nứt hoặc thiếu thiếc |
+| Mạch không lên nguồn, IC nóng bất thường hoặc ESP32 tự reset | Cầu thiếc dính chập giữa các pad kề nhau trên mạch lỗ (đặc biệt giữa `3V3` ↔ `GND` hoặc các chân tín hiệu liền kề) | Ngắt cáp USB ngay, soi kỹ mặt hàn dưới ánh sáng và đo thông mạch `3V3` – `GND`; gỡ phần thiếc thừa bằng mỏ hàn hoặc dây hút thiếc |
+| Màn hình chập chờn / reset khi WiFi phát xung | Mối hàn chân `3V3`/`GND` tiếp xúc kém hoặc dây nguồn quá mảnh gây sụt áp cục bộ | Hàn bồi lại mối `3V3`, `GND` bằng dây chắc hơn; có thể hàn thêm tụ lọc khoảng `100 µF` giữa `3V3` và `GND` gần chân nguồn màn hình |
+| Màu bị đảo ngược (đen thành trắng) | Một số lô tấm nền IPS đảo pha màu mặc định | Thêm `tft.invertDisplay(true);` (hoặc `false`) trong hàm `setup()` |
+| Không nạp được code xuống ESP32 | `GPIO 2` là chân strapping bị ảnh hưởng khi boot/flash qua đường nối màn hình | Nếu có hàn thanh rào cái, rút tạm màn hình khi nạp; nếu hàn cố định, chuyển dây và khai báo `TFT_DC` sang chân trống như `GPIO 16` hoặc `GPIO 17` |
+| Báo `Loi lay gio NTP` | WiFi không có internet hoặc tường lửa chặn cổng NTP | Kiểm tra mạng WiFi (2.4 GHz) hoặc thử dùng hotspot từ điện thoại |
+
+---
+
+## 10. Hướng phát triển tiếp theo
+
+- [ ] Tích hợp hệ thống tệp **LittleFS** để tải lên và lưu ảnh động **GIF (240×240)** trực tiếp từ giao diện Web.
+- [ ] Gọi API thời tiết theo thời gian thực để hiển thị nhiệt độ, độ ẩm và biểu tượng thời tiết.
+- [ ] Bổ sung **mDNS** để truy cập bằng tên miền nội bộ (ví dụ: `http://esp32-display.local`) thay vì nhớ địa chỉ IP.
+- [ ] Tối ưu tốc độ khung hình bằng thư viện `TFT_eSPI` và DMA.
+
+---
+
+<div align="center">
+  <sub>Thực hiện bởi <b>Nguyễn Huỳnh Khang</b> (<a href="https://github.com/Khangniny">@Khangniny</a>)</sub>
+</div>
